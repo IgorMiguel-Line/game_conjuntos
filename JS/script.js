@@ -28,13 +28,14 @@ document.addEventListener('DOMContentLoaded', () => {
         // Lógica para iniciar a fase de Perguntas Cruzadas
         alert('Iniciando FASE: Perguntas Cruzadas!');
         // Aqui você faria o redirecionamento ou carregamento do código dessa fase
-        window.location.href = '../HTML/palavrascruzadas.html'; 
+        window.location.href = '/HTML/palavrascruzadas.html'; 
     });
 
     btnFaseMemoria.addEventListener('click', () => {
         // Lógica para iniciar a fase de Jogo da Memória
         alert('Iniciando FASE: Jogo da Memória!');
         // Aqui você faria o redirecionamento ou carregamento do código dessa fase
-        window.location.href = '../HTML/jogodamemoria.html'; 
+        window.location.href = '/HTML/jogodamemoria.html'; 
     });
+
 });
