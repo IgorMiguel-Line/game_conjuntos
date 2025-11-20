@@ -1,0 +1,118 @@
+body {
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #f0f0f0;
+    margin: 20px;
+}
+
+h1 {
+    color: #333;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 colunas para 10 pares */
+    gap: 10px;
+    width: 600px; /* Ajuste conforme necessário */
+    margin-bottom: 20px;
+}
+
+/* CORREÇÃO DE CLIQUE E ALINHAMENTO */
+.card {
+    width: 100%;
+    padding-top: 100%; /* Para torná-lo um quadrado (reserva o espaço) */
+    position: relative;
+    cursor: pointer;
+    perspective: 1000px;
+    pointer-events: auto; /* Garante que o card seja o alvo do clique */
+}
+
+.card-inner {
+    /* CORREÇÃO CHAVE: Garante que o conteúdo preencha exatamente o espaço do card */
+    position: absolute;
+    top: 0; 
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+    border-radius: 8px;
+    
+    /* Impede que o elemento interno bloqueie o clique no card */
+    pointer-events: none; 
+}
+
+.card.flipped .card-inner {
+    /* Estado virado: mostra a frente */
+    transform: rotateY(180deg);
+}
+
+.card.matched .card-inner {
+    /* Estado pareado: mantém a carta virada e inativa */
+    transform: rotateY(180deg); 
+    opacity: 1;
+    visibility: visible; 
+    pointer-events: none;
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    /* Impede que as faces bloqueiem o clique no card */
+    pointer-events: none; 
+}
+
+/* VERSO (Back) - A imagem padrão / Capa */
+.card-back {
+    background-color: #007bff; /* Cor de fundo do verso */
+    color: white;
+    font-size: 24px;
+    /* Posição inicial: 0 graus (virada para cima) */
+    transform: rotateY(0deg); 
+}
+
+/* FRENTE (Front) - A imagem real */
+.card-front {
+    background-color: white;
+    /* Posição inicial: 180 graus (virada para baixo) */
+    transform: rotateY(180deg); 
+}
+
+.card-front img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.game-info {
+    text-align: center;
+    font-size: 1.1em;
+}
+
+.game-info span {
+    font-weight: bold;
+    color: #007bff;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
